@@ -234,7 +234,7 @@ StaightRuleと同様に、CurveRule.cppに旋回動作と終了判定を実装�
 基本構造はStraightRuleと同じであり、`balance_control`関数に渡す旋回値を変化させることで、ロボットの旋回方向を変更することができます。
 
 ### サンプルプログラムの完成版
-- [[src/rule/StartRule.cpp>開発フレームワーク/チュートリアル1/StartRule.cpp.2]]
+- [src/rule/StartRule.cpp](Tutorial-StartRule.cpp.2)
 - [[src/rule/StartRule.h>開発フレームワーク/チュートリアル1/StartRule.h.2]]
 - [[src/rule/StraightRule.cpp>開発フレームワーク/チュートリアル1/StraightRule.cpp.2]]
 - [[src/rule/StraightRule.h>開発フレームワーク/チュートリアル1/StraightRule.h.2]]
