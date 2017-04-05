@@ -75,8 +75,8 @@
 この関数から返されたルール番号が存在しない場合、アプリケーションを終了する。  
 
 ここではジャイロセンサと倒立ライブラリの初期化を行うので、初期化関数(init)に初期化処理を実装します。  
-ジャイロセンサを初期化するためには、[[DeviceManager>https://takeda-lab.jp/etrobo/api/1.0/classetrobo_1_1_device_manager.html]]オブジェクトの getSensor() 関数を実行し、この関数から得られた [[Sensor>https://takeda-lab.jp/etrobo/api/1.0/classetrobo_1_1_sensor.html]]オブジェクトの resetGyroAngle() 関数を実行します。
-また、倒立制御ライブラリを初期化するためには balance_init() 関数を実行します。
+ジャイロセンサを初期化するためには、[DeviceManager](https://takedarts.github.io/ev3onrules/apidoc/1.0/classetrobo_1_1_device_manager.html)オブジェクトの`getSensor()`関数を実行し、この関数から得られた[Sensor](https://takedarts.github.io/ev3onrules/apidoc/1.0/classetrobo_1_1_sensor.html)オブジェクトの`resetGyroAngle()`関数を実行します。
+また、倒立制御ライブラリを初期化するためには`balance_init()`関数を実行します。
 
 ```c++
  void StartRule::init(FilterManager* filterManager, DeviceManager* deviceManager)
