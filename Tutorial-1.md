@@ -100,7 +100,7 @@
  }
 ```
 
-### 【手順1】の実装 [#b817955a]
+### 【手順1】の実装
 直進走行するプログラムを実装します。
 
 * ルール番号: 1
@@ -126,10 +126,9 @@
 StraightRule.cppに以下の動作を実装します。
 
 まず、実行関数(run)に直進動作のプログラムを実装します。  
-ジャイロセンサの観測値は[Sensor](https://takedarts.github.io/ev3onrules/apidoc/1.0/classetrobo_1_1_sensor.html)オブジェクトから取得できます。[DeviceManager](https://takedarts.github.io/ev3onrules/apidoc/classetrobo_1_1_device_manager.html)オブジェクトの`getSensor()`関数を実行すると[Sensor](https://takedarts.github.io/ev3onrules/apidoc/classetrobo_1_1_sensor.html)オブジェクトが得られ、このオブジェクトの`getGyroRate()`関数を実行することでジャイロセンサの観測値を取得できます。
-モーターの状態値は[Motor](https://takedarts.github.io/ev3onrules/apidoc/classetrobo_1_1_motor.html)オブジェクトから得られる。[[DeviceManager>https://takeda-lab.jp/etrobo/api/classetrobo_1_1_device_manager.html]]オブジェクトの getLeftMotor() 関数を実行すると左モーターの [[Motor>https://takeda-lab.jp/etrobo/api/classetrobo_1_1_motor.html]]オブジェクトを取得できる。この[[Motor>https://takeda-lab.jp/etrobo/api/classetrobo_1_1_motor.html]]オブジェクトの getCount() 関数を実行すると、左モーターの現在の回転角度を取得できる。また、同様に、[[DeviceManager>https://takeda-lab.jp/etrobo/api/classetrobo_1_1_device_manager.html]]オブジェクトの getRightMotor() 関数を実行すると右モーターの [[Motor>https://takeda-lab.jp/etrobo/api/classetrobo_1_1_motor.html]]オブジェクトが取得でき、このオブジェクトから右モーターの回転角度を取得できる。~
-バッテリの電圧は、
-[[DeviceManager>https://takeda-lab.jp/etrobo/api/classetrobo_1_1_device_manager.html]]オブジェクトの getBody() 関数を実行すると[[Body>https://takeda-lab.jp/etrobo/api/classetrobo_1_1_body.html]]オブジェクトを取得できる。この[[Body>https://takeda-lab.jp/etrobo/api/classetrobo_1_1_body.html]]オブジェクトの getBatteryVoltage() 関数を実行すると現在のバッテリの電圧値を取得できる。~
+ジャイロセンサの観測値は[Sensor](https://takedarts.github.io/ev3onrules/apidoc/1.0/classetrobo_1_1_sensor.html)オブジェクトから取得できます。[DeviceManager](https://takedarts.github.io/ev3onrules/apidoc/1.0/classetrobo_1_1_device_manager.html)オブジェクトの`getSensor()`関数を実行すると[Sensor](https://takedarts.github.io/ev3onrules/apidoc/1.0/classetrobo_1_1_sensor.html)オブジェクトが得られ、このオブジェクトの`getGyroRate()`関数を実行することでジャイロセンサの観測値を取得できます。  
+モーターの状態値は[Motor](https://takedarts.github.io/ev3onrules/apidoc/1.0/classetrobo_1_1_motor.html)オブジェクトから取得できます。[DeviceManager](https://takedarts.github.io/ev3onrules/apidoc/1.0/classetrobo_1_1_device_manager.html)オブジェクトの`getLeftMotor()`関数を実行すると左モーターの[Motor](https://takedarts.github.io/ev3onrules/apidoc/1.0/classetrobo_1_1_motor.html)オブジェクトを取得できます。この[Motor](https://takedarts.github.io/ev3onrules/apidoc/1.0/classetrobo_1_1_motor.html)オブジェクトの`getCount()`関数を実行することにより、左モーターの現在の回転角度を取得できます。また、同様に、[DeviceManager](https://takedarts.github.io/ev3onrules/apidoc/1.0/classetrobo_1_1_device_manager.html)オブジェクトの`getRightMotor()`関数を実行すると右モーターの[Motor](https://takedarts.github.io/ev3onrules/apidoc/1.0/classetrobo_1_1_motor.html)オブジェクトが取得でき、このオブジェクトから右モーターの回転角度を取得できます。  
+バッテリの電圧は、[Body](https://takedarts.github.io/ev3onrules/apidoc/1.0/classetrobo_1_1_body.html)オブジェクトから取得できます。[DeviceManager](https://takedarts.github.io/ev3onrules/apidoc/1.0/classetrobo_1_1_device_manager.html)オブジェクトの`getBody()`関数を実行すると[Body](https://takedarts.github.io/ev3onrules/apidoc/1.0/classetrobo_1_1_body.html)オブジェクトを取得できます。この[Body](https://takedarts.github.io/ev3onrules/apidoc/1.0/classetrobo_1_1_body.html)オブジェクトの`getBatteryVoltage()`関数を実行することにより現在のバッテリの電圧値を取得できる。  
 上記の得られた値を balance_control() 関数に渡すと倒立させるために必要なモーターの回転力が計算できる。モーターの制御を行うためには、[[DeviceManager>https://takeda-lab.jp/etrobo/api/classetrobo_1_1_device_manager.html]]オブジェクトの getLeftMotor() か getRightMotor() 関数を実行し、これらの関数から得られた[[Motor>https://takeda-lab.jp/etrobo/api/classetrobo_1_1_motor.html]]オブジェクトの setPower() 関数の引数に「回転力」を設定すればよい。
 
  void StraightRule::run(FilterManager* filterManager, DeviceManager* deviceManager)
