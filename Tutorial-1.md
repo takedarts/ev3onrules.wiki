@@ -198,32 +198,32 @@ StraightRule.cppに以下の動作を実装します。
 ```
 
 ### 【手順2】の実装
-旋回走行するプログラムを実装する。~
+旋回走行するプログラムを実装します。
 
-- ルール番号: 2
-- ルール名: Curve
-- 動作: 
-++ 右に旋回しながら走行
-- 終了処理:
-++ 25cm進んだら【手順1】（ルール番号=1）に移行
+* ルール番号: 2
+* ルール名: Curve
+* 動作: 
+    * 右に旋回しながら走行
+* 終了処理:
+    * 25cm進んだら【手順1】（ルール番号=1）に移行
 
-「make rule」コマンドを実行してルールプログラムのファイルを作成する。
+まず、「make rule」コマンドを実行してルールプログラムのファイルを作成します。
 
+```
  % make rule
  % rule name (ex: Sample) : Curve
  % rule number (ex: 0) : 2
+```
 
-以下のファイルが生成される。
+上記のコマンドを実行すると、以下のファイルが生成されます。
 
-- src/rule/CurveRule.cpp
-- src/rule/CurveRule.h
+* src/rule/CurveRule.cpp
+* src/rule/CurveRule.h
 
-CurveRule.cppに旋回動作と終了判定を実装する。
+StaightRuleと同様に、CurveRule.cppに旋回動作と終了判定を実装します。
+基本構造はStraightRuleと同じであり、`balance_control`関数に渡す旋回値を変化させることで、ロボットの旋回方向を変更することができます。
 
-*** 演習問題 [#a02becfc]
-【手順2】のルール CurveRule.cpp を実装すること。
-
-*** サンプルプログラムの完成版 [#l9147d88]
+### サンプルプログラムの完成版
 - [[src/rule/StartRule.cpp>開発フレームワーク/チュートリアル1/StartRule.cpp.2]]
 - [[src/rule/StartRule.h>開発フレームワーク/チュートリアル1/StartRule.h.2]]
 - [[src/rule/StraightRule.cpp>開発フレームワーク/チュートリアル1/StraightRule.cpp.2]]
@@ -231,5 +231,3 @@ CurveRule.cppに旋回動作と終了判定を実装する。
 - [[src/rule/CurveRule.cpp>開発フレームワーク/チュートリアル1/CurveRule.cpp.2]]
 - [[src/rule/CurveRule.h>開発フレームワーク/チュートリアル1/CurveRule.h.2]]
 
-*** このサンプルプログラムの問題点 [#b7025c2d]
-【手順1】と【手順2】には同じ計算が多く含まれる。これらの同じ計算は共通で使用する別クラス(もしくは関数)として実装すべきである。
