@@ -54,37 +54,37 @@
 
 上記のコマンドを実行すると、以下のファイルが作成される。
 
- [StartRule.cpp](Tutorial-StartRule.cpp.1)
- [StartRule.h](Tutorial-StartRule.h.1)
+* [StartRule.cpp](Tutorial-StartRule.cpp.1)
+* [StartRule.h](Tutorial-StartRule.h.1)
 
-[[StartRule.cpp>開発フレームワーク/チュートリアル1/StartRule.cpp.1]] には以下の関数の実装が含まれる。
+作成された [StartRule.cpp](Tutorial-StartRule.cpp.1) には以下の関数の実装が含まれます。
 
-- 初期化関数: init
- void StartRule::init(FilterManager* filterManager, DeviceManager* deviceManager)
-このルールが実行される直前に１回だけ実行される関数。
+* 初期化関数: init  
+ `void StartRule::init(FilterManager* filterManager, DeviceManager* deviceManager)`  
+このルールが実行される直前に１回だけ実行される関数。  
 必要な初期化処理を実装する。
-
-- 実行関数: run
- void StartRule::run(FilterManager* filterManager, DeviceManager* deviceManager)
-このルールの処理を記述する関数。
+* 実行関数: run  
+ `void StartRule::run(FilterManager* filterManager, DeviceManager* deviceManager)`  
+このルールの処理を記述する関数。  
 センサからの値の取得やモーターの制御などを実装する。
+* 終了判定関数: next  
+ `int32_t StartRule::next(FilterManager* filterManager, DeviceManager* deviceManager)`  
+このルールの終了判定を行う関数。  
+このルールを継続実行する場合、このルールの番号を返す。  
+このルールを終了する場合、次に実行するルールの番号を返す。  
+この関数から返されたルール番号が存在しない場合、アプリケーションを終了する。  
 
-- 終了判定関数: next
- int32_t StartRule::next(FilterManager* filterManager, DeviceManager* deviceManager)
-このルールの終了判定を行う関数。
-このルールを継続実行する場合、このルールの番号を返す。
-このルールを終了する場合、次に実行するルールの番号を返す。
-この関数から返されたルール番号が存在しない場合、アプリケーションを終了する。
+ここではジャイロセンサと倒立ライブラリの初期化を行うので、初期化関数(init)に初期化処理を実装します。  
+ジャイロセンサを初期化するためには、[[DeviceManager>https://takeda-lab.jp/etrobo/api/classetrobo_1_1_device_manager.html]]オブジェクトの getSensor() 関数を実行し、この関数から得られた [[Sensor>https://takeda-lab.jp/etrobo/api/classetrobo_1_1_sensor.html]]オブジェクトの resetGyroAngle() 関数を実行します。
+また、倒立制御ライブラリを初期化するためには balance_init() 関数を実行します。
 
-ここではジャイロセンサと倒立ライブラリの初期化を行うので、初期化関数(init)に初期化処理を実装する。~
-ジャイロセンサを初期化するためには、[[DeviceManager>https://takeda-lab.jp/etrobo/api/classetrobo_1_1_device_manager.html]]オブジェクトの getSensor() 関数を実行し、この関数から得られた [[Sensor>https://takeda-lab.jp/etrobo/api/classetrobo_1_1_sensor.html]]オブジェクトの resetGyroAngle() 関数を実行する。
-また、倒立制御ライブラリを初期化するためには balance_init() 関数を実行する。
-
+```c++
  void StartRule::init(FilterManager* filterManager, DeviceManager* deviceManager)
  {
    deviceManager->getSensor()->resetGyro();
    balance_init();
  }
+```
 
 また、タッチセンサが押されると手順1(ルール番号=1)に遷移するように、終了判定関数(next)に判定処理を実装する。タッチセンサの観測値を取得するためには、[[Sensor>https://takeda-lab.jp/etrobo/api/classetrobo_1_1_sensor.html]]オブジェクトの isTouchPressed() 関数を実行する。
 
