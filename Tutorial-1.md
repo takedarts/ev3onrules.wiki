@@ -75,8 +75,8 @@
 この関数から返されたルール番号が存在しない場合、アプリケーションを終了する。  
 
 ここではジャイロセンサと倒立ライブラリの初期化を行うので、初期化関数(init)に初期化処理を実装します。  
-ジャイロセンサを初期化するためには、[DeviceManager](https://takedarts.github.io/ev3onrules/apidoc/1.0/classetrobo_1_1_device_manager.html)オブジェクトの`getSensor()`関数を実行し、この関数から得られた[Sensor](https://takedarts.github.io/ev3onrules/apidoc/1.0/classetrobo_1_1_sensor.html)オブジェクトの`resetGyroAngle()`関数を実行します。
-また、倒立制御ライブラリを初期化するためには`balance_init()`関数を実行します。
+ジャイロセンサを初期化するためには、[DeviceManager](https://takedarts.github.io/ev3onrules/apidoc/1.0/classetrobo_1_1_device_manager.html)オブジェクトの`getSensor()`関数を実行し、この関数から得られた[Sensor](https://takedarts.github.io/ev3onrules/apidoc/1.0/classetrobo_1_1_sensor.html)オブジェクトの `resetGyroAngle()` 関数を実行します。
+また、倒立制御ライブラリを初期化するためには `balance_init()` 関数を実行します。
 
 ```c++
  void StartRule::init(FilterManager* filterManager, DeviceManager* deviceManager)
@@ -86,7 +86,7 @@
  }
 ```
 
-また、タッチセンサが押されると手順1(ルール番号=1)に遷移するように、終了判定関数(next)に判定処理を実装する。タッチセンサの観測値を取得するためには、[Sensor](https://takedarts.github.io/ev3onrules/apidoc/1.0/classetrobo_1_1_sensor.html)オブジェクトの`isTouchPressed()`関数を実行します。
+また、タッチセンサが押されると手順1(ルール番号=1)に遷移するように、終了判定関数(next)に判定処理を実装する。タッチセンサの観測値を取得するためには、[Sensor](https://takedarts.github.io/ev3onrules/apidoc/1.0/classetrobo_1_1_sensor.html)オブジェクトの `isTouchPressed()` 関数を実行します。
 
 ```c++
  int32_t StartRule::next(FilterManager* filterManager, DeviceManager* deviceManager)
@@ -127,9 +127,9 @@ StraightRule.cppに以下の動作を実装します。
 
 まず、実行関数(run)に直進動作のプログラムを実装します。  
 ジャイロセンサの観測値は[Sensor](https://takedarts.github.io/ev3onrules/apidoc/1.0/classetrobo_1_1_sensor.html)オブジェクトから取得できます。[DeviceManager](https://takedarts.github.io/ev3onrules/apidoc/1.0/classetrobo_1_1_device_manager.html)オブジェクトの `getSensor()` 関数を実行すると[Sensor](https://takedarts.github.io/ev3onrules/apidoc/1.0/classetrobo_1_1_sensor.html)オブジェクトが得られ、このオブジェクトの `getGyroRate()` 関数を実行することでジャイロセンサの観測値を取得できます。  
-モーターの状態値は[Motor](https://takedarts.github.io/ev3onrules/apidoc/1.0/classetrobo_1_1_motor.html)オブジェクトから取得できます。[DeviceManager](https://takedarts.github.io/ev3onrules/apidoc/1.0/classetrobo_1_1_device_manager.html)オブジェクトの `getLeftMotor()` 関数を実行すると左モーターの[Motor](https://takedarts.github.io/ev3onrules/apidoc/1.0/classetrobo_1_1_motor.html)オブジェクトを取得できます。この[Motor](https://takedarts.github.io/ev3onrules/apidoc/1.0/classetrobo_1_1_motor.html)オブジェクトの`getCount()`関数を実行することにより、左モーターの現在の回転角度を取得できます。また、同様に、[DeviceManager](https://takedarts.github.io/ev3onrules/apidoc/1.0/classetrobo_1_1_device_manager.html)オブジェクトの`getRightMotor()`関数を実行すると右モーターの[Motor](https://takedarts.github.io/ev3onrules/apidoc/1.0/classetrobo_1_1_motor.html)オブジェクトが取得でき、このオブジェクトから右モーターの回転角度を取得できます。  
-バッテリの電圧は、[Body](https://takedarts.github.io/ev3onrules/apidoc/1.0/classetrobo_1_1_body.html)オブジェクトから取得できます。[DeviceManager](https://takedarts.github.io/ev3onrules/apidoc/1.0/classetrobo_1_1_device_manager.html)オブジェクトの`getBody()`関数を実行すると[Body](https://takedarts.github.io/ev3onrules/apidoc/1.0/classetrobo_1_1_body.html)オブジェクトを取得できます。この[Body](https://takedarts.github.io/ev3onrules/apidoc/1.0/classetrobo_1_1_body.html)オブジェクトの`getBatteryVoltage()`関数を実行することにより現在のバッテリの電圧値を取得できます。  
-上記の得られた値を`balance_control()`関数に渡すと倒立させるために必要なモーターの回転力が計算できます。モーターの制御を行うためには、[DeviceManager](https://takedarts.github.io/ev3onrules/apidoc/1.0/classetrobo_1_1_device_manager.html)オブジェクトの`getLeftMotor()`か`getRightMotor()`関数を実行し、これらの関数から得られた[Motor](https://takedarts.github.io/ev3onrules/apidoc/1.0/classetrobo_1_1_motor.html)オブジェクトの`setPower()`関数の引数に「回転力」を設定することで、各モーターの回転力を設定できます。
+モーターの状態値は[Motor](https://takedarts.github.io/ev3onrules/apidoc/1.0/classetrobo_1_1_motor.html)オブジェクトから取得できます。[DeviceManager](https://takedarts.github.io/ev3onrules/apidoc/1.0/classetrobo_1_1_device_manager.html)オブジェクトの `getLeftMotor()` 関数を実行すると左モーターの[Motor](https://takedarts.github.io/ev3onrules/apidoc/1.0/classetrobo_1_1_motor.html)オブジェクトを取得できます。この[Motor](https://takedarts.github.io/ev3onrules/apidoc/1.0/classetrobo_1_1_motor.html)オブジェクトの `getCount()` 関数を実行することにより、左モーターの現在の回転角度を取得できます。また、同様に、[DeviceManager](https://takedarts.github.io/ev3onrules/apidoc/1.0/classetrobo_1_1_device_manager.html)オブジェクトの `getRightMotor()` 関数を実行すると右モーターの[Motor](https://takedarts.github.io/ev3onrules/apidoc/1.0/classetrobo_1_1_motor.html)オブジェクトが取得でき、このオブジェクトから右モーターの回転角度を取得できます。  
+バッテリの電圧は、[Body](https://takedarts.github.io/ev3onrules/apidoc/1.0/classetrobo_1_1_body.html)オブジェクトから取得できます。[DeviceManager](https://takedarts.github.io/ev3onrules/apidoc/1.0/classetrobo_1_1_device_manager.html)オブジェクトの `getBody()` 関数を実行すると[Body](https://takedarts.github.io/ev3onrules/apidoc/1.0/classetrobo_1_1_body.html)オブジェクトを取得できます。この[Body](https://takedarts.github.io/ev3onrules/apidoc/1.0/classetrobo_1_1_body.html)オブジェクトの `getBatteryVoltage()` 関数を実行することにより現在のバッテリの電圧値を取得できます。  
+上記の得られた値を `balance_control()` 関数に渡すと倒立させるために必要なモーターの回転力が計算できます。モーターの制御を行うためには、[DeviceManager](https://takedarts.github.io/ev3onrules/apidoc/1.0/classetrobo_1_1_device_manager.html)オブジェクトの `getLeftMotor()` か `getRightMotor()` 関数を実行し、これらの関数から得られた[Motor](https://takedarts.github.io/ev3onrules/apidoc/1.0/classetrobo_1_1_motor.html)オブジェクトの`setPower()`関数の引数に「回転力」を設定することで、各モーターの回転力を設定できます。
 
 ```c++
  void StraightRule::run(FilterManager* filterManager, DeviceManager* deviceManager)
@@ -152,8 +152,8 @@ StraightRule.cppに以下の動作を実装します。
 
 次に、50cm進んだら【手順2】に移行するプログラムを実装します。
 
-ロボットが進んだ距離は左右モーターの回転角度から計算します。そのためには、ルール開始時のモータの回転角度を記録しておく必要があります。そこで、まず、角度を保存する変数`start`をStraightRuleクラスのプライベート変数として定義します。  
-ヘッダファイルStraightRule.hにStraightRuleクラスの定義が記述してあるので、このクラス定義にプライベート変数`start`を追加します。
+ロボットが進んだ距離は左右モーターの回転角度から計算します。そのためには、ルール開始時のモータの回転角度を記録しておく必要があります。そこで、まず、角度を保存する変数 `start` をStraightRuleクラスのプライベート変数として定義します。  
+ヘッダファイルStraightRule.hにStraightRuleクラスの定義が記述してあるので、このクラス定義にプライベート変数 `start` を追加します。
 
 ```c++
  class StraightRule: public etrobo::Rule
@@ -167,7 +167,7 @@ StraightRule.cppに以下の動作を実装します。
  };
 ```
 
-また、StraightRuleクラスのコンストラクタに、プライベート変数`start`の初期化処理を追加します。
+また、StraightRuleクラスのコンストラクタに、プライベート変数 `start` の初期化処理を追加します。
 
 ```c++
 StraightRule::StraightRule() :
@@ -177,7 +177,7 @@ StraightRule::StraightRule() :
 }
 ```
 
-次に、ルール開始時のモーターの回転角度をプライベート変数`start`に記録する処理を初期化関数`init`に実装します。ここでは、左右のモーターの回転角度の平均を記録しています。
+次に、ルール開始時のモーターの回転角度をプライベート変数 `start` に記録する処理を初期化関数 `init` に実装します。ここでは、左右のモーターの回転角度の平均を記録しています。
 
 ```c++
  void StraightRule::init(FilterManager* filterManager, DeviceManager* deviceManager)
@@ -189,7 +189,7 @@ StraightRule::StraightRule() :
  }
 ```
 
-最後に、50cm進むと【手順2】に移行する処理を終了判定関数`next`に実装します。車輪の周囲の長さが約25cmなので、各モーターが2周(720度)回転すると50cm進んだことになります。
+最後に、50cm進むと【手順2】に移行する処理を終了判定関数 `next` に実装します。車輪の周囲の長さが約25cmなので、各モーターが2周(720度)回転すると50cm進んだことになります。
 
 ```c++
  int32_t StraightRule::next(FilterManager* filterManager, DeviceManager* deviceManager)
@@ -231,7 +231,7 @@ StraightRule::StraightRule() :
 * src/rule/CurveRule.h
 
 StaightRuleと同様に、CurveRule.cppに旋回動作と終了判定を実装します。
-基本構造はStraightRuleと同じであり、`balance_control`関数に渡す旋回値を変化させることで、ロボットの旋回方向を変更することができます。
+基本構造はStraightRuleと同じであり、 `balance_control` 関数に渡す旋回値を変化させることで、ロボットの旋回方向を変更することができます。
 
 ### サンプルプログラムの完成版
 - [src/rule/StartRule.cpp](Tutorial-StartRule.cpp.2)
