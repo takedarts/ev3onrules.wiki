@@ -49,8 +49,8 @@
 このファイルを作成するためにルール名(rule name)とルール番号(rule number)を入力する必要ががあります。ここでは、ルール名「Start」とルール番号「0」を入力しています。
 
     % make rule
-    rule name (ex: Sample) : Start
-    rule number (ex: 0) : 0
+    rule name (e.g. Sample) : Start
+    rule number (e.g. 0) : 0
 
 上記のコマンドを実行すると、以下のファイルが作成される。
 
@@ -114,8 +114,8 @@
 
 ```
  % make rule
- % rule name (ex: Sample) : Straight
- % rule number (ex: 0) : 1
+ % rule name (e.g. Sample) : Straight
+ % rule number (e.g. 0) : 1
 ```
 
 以下のファイルが生成されます。
@@ -221,8 +221,8 @@ StraightRule::StraightRule() :
 
 ```
  % make rule
- % rule name (ex: Sample) : Curve
- % rule number (ex: 0) : 2
+ % rule name (e.g. Sample) : Curve
+ % rule number (e.g. 0) : 2
 ```
 
 上記のコマンドを実行すると、以下のファイルが生成されます。
