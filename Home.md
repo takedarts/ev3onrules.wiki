@@ -15,6 +15,6 @@ Linuxでも、おそらく動作すると思います。
 ## ドキュメント
 - [チュートリアル 1 -ルールの実装-](Tutorial-1)
 - [チュートリアル 2 -フィルタの実装-](Tutorial-2)
-- [API](https://takedarts.github.io/ev3onrules/apidoc/1.0/)
+- [API (version 1.0)](https://takedarts.github.io/ev3onrules/apidoc/1.0/)
 
 ## EV3 on Rulesを使ってETロボコンに参加するときの注意
