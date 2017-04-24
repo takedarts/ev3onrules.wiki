@@ -48,8 +48,8 @@ EV3onRulesでは、ルールが実行される前に、すべてのフィルタ�
 
 ```
  % make filter
- filter name (ex: Sample) : TouchCount
- filter number (ex: 0) : 0
+ filter name (e.g. Sample) : TouchCount
+ filter number (e.g. 0) : 0
 ```
 
 上記のコマンドを実行すると、以下のファイルが作成されます。
