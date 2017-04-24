@@ -69,12 +69,14 @@ void TouchCountFilter::run(FilterManager* filterManager, DeviceManager* deviceMa
 ```
 ルールが実行される前にすべてのフィルタの実行関数 `run` が実行されます。
 
-まず、タッチセンサの「状態」と「押された回数」を保存する変数と、押された回数を「取得」「変更」するための関数を用意する。これらの変数を関数を定義するため、ヘッダファイル(TouchCountFilter.h)にあるTouchCountFilterクラスの定義に以下の変数と関数を追加する。
-- タッチセンサの状態を保存する変数 : プライベート変数「pressed」
-- 押された回数を保存する変数 : プライベート変数「count」
-- 押された回数を取得するための関数 : パブリック関数「getCount()」
-- 押された回数を変更するための関数 : パブリック関数「reset()」
+まず、タッチセンサの「状態」と「押された回数」を保存する変数と、押された回数を「取得」「変更」するための関数を用意します。
+これらの変数を関数を定義するため、ヘッダファイル(TouchCountFilter.h)にある`TouchCountFilter`クラスの定義に以下の変数と関数を追加します。
+- タッチセンサの状態を保存する変数 : プライベート変数 `pressed`
+- 押された回数を保存する変数 : プライベート変数 `count`
+- 押された回数を取得するための関数 : パブリック関数 `getCount()`
+- 押された回数を変更するための関数 : パブリック関数 `reset()`
 
+```c++:TouchCountFilter.h
  class TouchCountFilter: public etrobo::Filter
  {
  private:
@@ -100,18 +102,22 @@ void TouchCountFilter::run(FilterManager* filterManager, DeviceManager* deviceMa
    void reset();
  　...
  };
+```
 
-次に、変数countと変数pressedの初期化処理をTouchCountFilter.cppにあるTouchCountFilterクラスのコンストラクタに追加する。
+次に、変数`count`と変数`pressed`の初期化処理をTouchCountFilter.cppにある`TouchCountFilter`クラスのコンストラクタに追加します。
 
+```c++:TouchCountFilter.cpp
  TouchCountFilter::TouchCountFilter() :
          Filter(TouchCountFilter::NUMBER)
  {
    count = 0;
    pressed = false;
  }
+```
 
-さらに、タッチセンサの状態を確認して変数conutを増やす処理を実行関数(run)に追加する。
+さらに、タッチセンサの状態を確認して変数`conut`を増やす処理を実行関数`run`に追加します。
 
+```c++:TouchCountFilter.cpp
  void TouchCountFilter::run(FilterManager* filterManager, DeviceManager* deviceManager)
  {
    bool touch = deviceManager->getSensor()->isTouchPressed();
@@ -122,9 +128,11 @@ void TouchCountFilter::run(FilterManager* filterManager, DeviceManager* deviceMa
  
    pressed = touch;
  }
+```
 
-最後に、変数countの値を取得する関数(getCount)とリセットする関数(reset)の実装をTouchCountFilter.cppに追加する。
+最後に、変数`count`の値を取得する関数`getCount()`とリセットする関数`reset()`の実装をTouchCountFilter.cppに追加します。
 
+```c++:TouchCountFilter.cpp
  /**
   * タッチセンサが押された回数を返す。
   */
@@ -140,23 +148,26 @@ void TouchCountFilter::run(FilterManager* filterManager, DeviceManager* deviceMa
  {
    count = 0;
  }
+```
 
-*** フィルタの利用 [#h1b86eda]
-[[チュートリアル1>開発フレームワーク/チュートリアル1]]で作成したStartRuleを変更し、以下のような初期化動作を行うようにする。
+### フィルタの利用
+[チュートリアル1](Tutorial-1)で作成した`StartRule`クラスを変更し、以下のような初期化動作を行うようにします。
 
-+ タッチセンサが1回押された時
-++ 初期化処理の実行フラグがfalseならば
-+++ ジャイロセンサを初期化する
-+++ 倒立ライブラリを初期化する
-+++ 音を鳴らす
-+++ 初期化処理の実行フラグをtrueにする
-++ 初期化処理の実行フラグがtrueならば
-+++ 何もしない
-+ タッチセンサがもう1回押された時
-++ StraightRuleに移行する(走行開始)
+- タッチセンサが1回押された時
+    - 初期化処理の実行フラグが`false`ならば  
+ジャイロセンサを初期化する  
+倒立ライブラリを初期化する  
+音を鳴らす  
+初期化処理の実行フラグを`true`にする  
+    - 初期化処理の実行フラグが`true`ならば  
+何もしない
+- タッチセンサがもう1回押された時  
+`StraightRule`に移行する(走行開始)
 
-まず、初期化処理の実行フラグをStartRuleクラスのプライベート変数として定義する。src/rule/StartRule.hにStartRuleクラスの定義があるので、この定義にプライベート変数 initialized を追加する。
+まず、初期化処理の実行フラグをStartRuleクラスのプライベート変数として定義します。
+src/rule/StartRule.hに`StartRule`クラスの定義があるので、この定義にプライベート変数`initialized`を追加します。
 
+```c++:StartRule.h
  class StartRule: public etrobo::Rule
  {
  private:
@@ -166,24 +177,32 @@ void TouchCountFilter::run(FilterManager* filterManager, DeviceManager* deviceMa
    bool initialized;
  ...
  };
+```
 
-また、この変数 initialize をStartRule.cppにあるのStartRuleクラスのコンストラクタで初期化する(falseに設定する)。
+また、この変数`initialize`をStartRule.cppにあるの`StartRule`クラスのコンストラクタで初期化します(`false`に設定します)。
 
+```c++:StartRule.cpp
  StartRule::StartRule() :
          Rule(StartRule::NUMBER)
  {
    initialized = false;
  }
+```
 
-次に、StartRuleの初期化関数(init)で、TouchCountFilterのカウントを0に設定する。FilterクラスにはgetFilter(FilterManager*)関数(static関数)が定義されており、この関数を使うことでFilterクラスのオブジェクトを取得することができる。
+次に、`StartRule`の初期化関数`init`で、`TouchCountFilter`のカウントを`0`に設定します。
+Filterクラスには`getFilter(FilterManager*)`関数(static関数)が定義されており、この関数を使うことでFilterクラスのオブジェクトを取得できます。
 
+```c++:StartRule.cpp
  void StartRule::init(FilterManager* filterManager, DeviceManager* deviceManager)
  {
    TouchCountFilter::getFilter(filterManager)->reset();
  }
+```
 
-さらに、StartRuleの実行関数(run)にタッチセンサが１回押された時の処理を記述する。また、初期化処理を２回以上実行しないようにするため、初期化処理の実行フラグ initialized の確認と設定を行う。
+さらに、StartRuleの実行関数`run`にタッチセンサが１回押された時の処理を記述します。
+また、初期化処理を２回以上実行しないようにするため、初期化処理の実行フラグ`initialized`の確認と設定を行います。
 
+```c++:StartRule.cpp
  void StartRule::run(FilterManager* filterManager, DeviceManager* deviceManager)
  {
    TouchCountFilter* filter = TouchCountFilter::getFilter(filterManager);
@@ -195,8 +214,9 @@ void TouchCountFilter::run(FilterManager* filterManager, DeviceManager* deviceMa
      initialized = true;
    }
  }
+```
 
-最後に、タッチセンサがもう1度押された(2回目が押された)ときに、StraightRuleに処理を移すように終了判定関数(next)に判定処理を記述する。
+最後に、タッチセンサがもう1度押された(2回目が押された)ときに、`StraightRule`に処理を移すように終了判定関数`next`に判定処理を記述します。
 
  int32_t StartRule::next(FilterManager* filterManager, DeviceManager* deviceManager)
  {
