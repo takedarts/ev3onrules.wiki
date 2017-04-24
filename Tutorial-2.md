@@ -218,6 +218,7 @@ Filterクラスには`getFilter(FilterManager*)`関数(static関数)が定義さ
 
 最後に、タッチセンサがもう1度押された(2回目が押された)ときに、`StraightRule`に処理を移すように終了判定関数`next`に判定処理を記述します。
 
+```c++:StartRule.cpp
  int32_t StartRule::next(FilterManager* filterManager, DeviceManager* deviceManager)
  {
    TouchCountFilter* filter = TouchCountFilter::getFilter(filterManager);
@@ -229,11 +230,12 @@ Filterクラスには`getFilter(FilterManager*)`関数(static関数)が定義さ
      return StartRule::NUMBER;
    }
  }
+```
 
-以上で、タッチセンサが1回押された時に初期化処理を行い、2回目が押された時に走行を開始するプログラムとなる。
+以上で、タッチセンサが1回押された時に初期化処理を行い、2回目が押された時に走行を開始するプログラムとなります。
 
-*** サンプルプログラムの完成版 [#k6a21a3f]
-- [[rule/filter/TouchCountFilter.cpp>開発フレームワーク/チュートリアル2/TouchCountFilter.cpp.2]]
-- [[rule/filter/TouchCountFilter.h>開発フレームワーク/チュートリアル2/TouchCountFilter.h.2]]
-- [[rule/rule/StartRule.cpp>開発フレームワーク/チュートリアル2/StartRule.cpp.3]]
-- [[rule/rule/StartRule.h>開発フレームワーク/チュートリアル2/StartRule.h.3]]
+### サンプルプログラムの完成版
+[TouchCountFilter.cpp](Tutorial-TouchCountFilter.cpp.2)
+[TouchCountFilter.h](Tutorial-TouchCountFilter.h.2)
+[StartRule.cpp](Tutorial-StartRule.cpp.3)
+[StartRule.h](Tutorial-StartRule.h.3)
