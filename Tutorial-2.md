@@ -58,8 +58,8 @@ EV3onRulesでは、ルールが実行される前に、すべてのフィルタ�
 
 上記のコマンドを実行すると、以下のファイルが作成されます。
 
-- [[rule/filter/TouchCountFilter.cpp>開発フレームワーク/チュートリアル2/TouchCountFilter.cpp.1]]
-- [[rule/filter/TouchCountFilter.h>開発フレームワーク/チュートリアル2/TouchCountFilter.h.1]]
+* [TouchCountFilter.cpp](Tutorial-TouchCountFilter.cpp.1)
+* [TouchCountFilter.h](Tutorial-TouchCountFilter.h.1)
 
 [[TouchCountFilter.cpp>開発フレームワーク/チュートリアル2/TouchCountFilter.cpp.1]]には以下の関数が含まれる。
 
