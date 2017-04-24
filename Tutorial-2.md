@@ -15,18 +15,18 @@ EV3onRulesでは、ルールが実行される前に、すべてのフィルタ�
 フィルタを実装する手順は以下の通りです。
 
 1. Filterクラスを継承したルールクラスを src/filter 以下に作成する。
-    - クラス名は Filter で終わる名前(e.g. SampleFilter)とする。
+    - クラス名は Filter で終わる名前（例： SampleFilter)とする。
     - ファイル名はクラス名と同じものにする。  
-e.g. クラス名が SampleFilter なら、ファイル名は SampleFilter.h と SamleFilter.cpp とする。  
+例： クラス名が SampleFilter なら、ファイル名は SampleFilter.h と SamleFilter.cpp とする。  
 ※ この作業は「make filter」コマンドを実行することで自動で行われる。
     - 作成したフィルタクラスの初期化関数 `init`、実行関数 `run` を実装する。
 
 すべてのフィルタには「フィルタ番号」が設定されており、「フィルタ番号」を指定することでフィルタクラスの機能を呼び出すことができます。
 
-## サンプルプログラム [#ea5d7f6b]
-### サンプルプログラムの動作 [#c0e9f3a5]
-#ref(framework_filter.png,around,right)
-タッチセンサの押された回数によって動作を変更するようなプログラムを想定し、次のように動作するフィルタを開発する。
+## サンプルプログラム
+### サンプルプログラムの動作
+<img src="https://github.com/takedarts/ev3onrules/wiki/image/framework_filter.png" alt="Sample1" align="right">
+タッチセンサの押された回数によって動作を変更するようなプログラムを想定し、次のように動作するフィルタを開発します。
 
 - タッチセンサが押されるとカウントを1つ増やす
 - getCount() 関数が現在のカウントを返す
