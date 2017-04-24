@@ -235,7 +235,7 @@ Filterクラスには`getFilter(FilterManager*)`関数(static関数)が定義さ
 以上で、タッチセンサが1回押された時に初期化処理を行い、2回目が押された時に走行を開始するプログラムとなります。
 
 ### サンプルプログラムの完成版
-[TouchCountFilter.cpp](Tutorial-TouchCountFilter.cpp.2)
-[TouchCountFilter.h](Tutorial-TouchCountFilter.h.2)
-[StartRule.cpp](Tutorial-StartRule.cpp.3)
-[StartRule.h](Tutorial-StartRule.h.3)
+- [TouchCountFilter.cpp](Tutorial-TouchCountFilter.cpp.2)
+- [TouchCountFilter.h](Tutorial-TouchCountFilter.h.2)
+- [StartRule.cpp](Tutorial-StartRule.cpp.3)
+- [StartRule.h](Tutorial-StartRule.h.3)
