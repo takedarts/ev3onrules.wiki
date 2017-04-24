@@ -19,7 +19,7 @@ EV3onRulesでは、ルールが実行される前に、すべてのフィルタ�
     - ファイル名はクラス名と同じものにする。  
 例： クラス名が SampleFilter なら、ファイル名は SampleFilter.h と SamleFilter.cpp とする。  
 ※ この作業は「make filter」コマンドを実行することで自動で行われる。
-    - 作成したフィルタクラスの初期化関数 `init`、実行関数 `run` を実装する。
+2. 作成したフィルタクラスの実行関数 `run` を実装する。
 
 すべてのフィルタには「フィルタ番号」が設定されており、「フィルタ番号」を指定することでフィルタクラスの機能を呼び出すことができます。
 
@@ -61,11 +61,13 @@ EV3onRulesでは、ルールが実行される前に、すべてのフィルタ�
 * [TouchCountFilter.cpp](Tutorial-TouchCountFilter.cpp.1)
 * [TouchCountFilter.h](Tutorial-TouchCountFilter.h.1)
 
-[[TouchCountFilter.cpp>開発フレームワーク/チュートリアル2/TouchCountFilter.cpp.1]]には以下の関数が含まれる。
+[TouchCountFilter.cpp](Tutorial-TouchCountFilter.cpp.1)には以下の関数が含まれる。
 
-- 実行関数: run
- void TouchCountFilter::run(FilterManager* filterManager, DeviceManager* deviceManager)
-ルールが実行される前にすべてのフィルタの実行関数(run)が実行される。
+- 実行関数: `run`
+```c++
+void TouchCountFilter::run(FilterManager* filterManager, DeviceManager* deviceManager)
+```
+ルールが実行される前にすべてのフィルタの実行関数 `run` が実行されます。
 
 まず、タッチセンサの「状態」と「押された回数」を保存する変数と、押された回数を「取得」「変更」するための関数を用意する。これらの変数を関数を定義するため、ヘッダファイル(TouchCountFilter.h)にあるTouchCountFilterクラスの定義に以下の変数と関数を追加する。
 - タッチセンサの状態を保存する変数 : プライベート変数「pressed」
