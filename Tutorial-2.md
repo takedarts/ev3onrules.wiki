@@ -43,6 +43,10 @@ EV3onRulesでは、ルールが実行される前に、すべてのフィルタ�
     - 現在のタッチセンサの状態を保存
 
 「make filter」コマンドを実行することでフィルタプログラムのファイルを作成できます。
+
+* [TouchFilter.cpp](Tutorial-TouchFilter.cpp.1)
+* [TouchFilter.h](Tutorial-TouchFilter.h.1)
+
 このファイルを作成するためにフィルタ名(filter name)とフィルタ番号(filter number)を入力する必要があります。
 ここでは、フィルタ名「TouchCount」とフィルタ番号「0」を入力します。
 
