@@ -9,7 +9,7 @@ EV3onRulesでは、EV3wayを動作させるために最低限必要となる動�
 
 ## 動作環境
 EV3onRulesはWindowsのcygwinとMax OS Xで動作確認をしています。  
-Linuxでも、おそらく動作すると思います。
+おそらく、Linuxでも動作すると思います。
 - [EV3onRulesの開発環境の構築](Setup)
 
 ## ドキュメント
